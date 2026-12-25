@@ -1,0 +1,139 @@
+<!--
+  The Liquid Glass style (Settings → Theme). Windows blurs the desktop behind the window, the page tints it, and cards,
+  the sidebar and buttons are panes on top: a sheen, a rim lit from the top left and a soft shadow. The donut's own glass,
+  which bends what is behind it, is drawn by Controls/Glass.
+  The colours are in Services/GlassTheme.cs. ThemeService puts the class liquid-glass on every window.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:Halqa.App.Controls">
+
+  <Styles.Resources>
+    <!-- The window's own buttons on the glass: no title (the sidebar has the name), no strip behind them. -->
+    <ControlTheme x:Key="GlassWindowDecorations" TargetType="WindowDrawnDecorations" BasedOn="{StaticResource {x:Type WindowDrawnDecorations}}">
+      <Style Selector="^ /template/ Panel#PART_TitleTextPanel">
+        <Setter Property="Opacity" Value="0" />
+      </Style>
+      <Style Selector="^ /template/ Button#PART_FullScreenButton">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <!-- ───────── Donut ───────── -->
+  <Style Selector="Window.liquid-glass c|DonutMenu">
+    <Setter Property="Glass" Value="True" />
+    <!-- A lit slice is glass in the accent, darkened until white reads on it (DonutMenu.Glass.cs). -->
+    <Setter Property="OnAccentBrush" Value="White" />
+  </Style>
+
+  <!-- ───────── Windows ───────── -->
+  <Style Selector="Window.liquid-glass">
+    <Setter Property="TransparencyLevelHint" Value="AcrylicBlur, Blur, None" />
+    <!-- Without blur (transparency effects off, a remote session) the page stands on a solid colour. -->
+    <Setter Property="TransparencyBackgroundFallback" Value="{DynamicResource GlassPageSolidBrush}" />
+  </Style>
+
+  <!-- The settings window has no title bar of its own colour: the glass reaches its top edge, and the window's buttons
+       float over the page, which starts below them. -->
+  <Style Selector="Window.liquid-glass.settings">
+    <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+    <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="36" />
+    <Setter Property="WindowDecorationsTheme" Value="{StaticResource GlassWindowDecorations}" />
+  </Style>
+  <Style Selector="Window.liquid-glass ContentControl.page">
+    <Setter Property="Margin" Value="26,40,26,32" />
+  </Style>
+
+  <!-- ───────── Cards ───────── -->
+  <Style Selector="Window.liquid-glass Border.card">
+    <Setter Property="Background" Value="{DynamicResource GlassSheenBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusLarge}" />
+    <Setter Property="Padding" Value="20,18" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border.navpane">
+    <Setter Property="Margin" Value="12,12,0,12" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusLarge}" />
+    <Setter Property="Background" Value="{DynamicResource GlassSidebarBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource CardShadow}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border.chip">
+    <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border.chip:pointerover">
+    <Setter Property="Background" Value="{DynamicResource ButtonBackgroundPointerOver}" />
+  </Style>
+  <!-- The pieces floating on the crop, clean and signature stages. -->
+  <Style Selector="Window.liquid-glass Border.float">
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border#DropZone">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusLarge}" />
+  </Style>
+
+  <!-- ───────── Buttons: capsules ───────── -->
+  <Style Selector="Window.liquid-glass Button:not(.choice-card):not(.icon):not(.navlink):not(.navtoggle)">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusPill}" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+  <Style Selector="Window.liquid-glass Button.icon, Window.liquid-glass Button.navlink">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusPill}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Button.accent">
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Window.liquid-glass Button.accent /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Button.choice-card">
+    <Setter Property="Background" Value="{DynamicResource ButtonBackground}" />
+  </Style>
+  <Style Selector="Window.liquid-glass ToggleButton:not(.icon)">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusPill}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border.badge, Window.liquid-glass Border.status">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadiusPill}" />
+    <Setter Property="Padding" Value="10,3" />
+  </Style>
+
+  <!-- ───────── Navigation ───────── -->
+  <Style Selector="Window.liquid-glass ListBox.nav ListBoxItem">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+    <Setter Property="Margin" Value="0,2" />
+  </Style>
+  <Style Selector="Window.liquid-glass ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+
+  <!-- ───────── Fields ───────── -->
+  <Style Selector="Window.liquid-glass TextBox:not(.bare), Window.liquid-glass ComboBox, Window.liquid-glass NumericUpDown">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
+  <Style Selector="Window.liquid-glass c|TagEditor">
+    <Setter Property="CornerRadius" Value="{DynamicResource SoftRadius}" />
+  </Style>
+  <!-- A number box's own text box sits inside its rounded frame. -->
+  <Style Selector="Window.liquid-glass NumericUpDown /template/ TextBox#PART_TextBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+
+  <!-- ───────── Popups: nearly solid, nothing blurs behind them ───────── -->
+  <Style Selector="Window.liquid-glass ComboBox /template/ Border#PopupBorder">
+    <Setter Property="Background" Value="{DynamicResource GlassPopupBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+  </Style>
+  <Style Selector="Window.liquid-glass FlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource GlassPopupBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource GlassRimBrush}" />
+  </Style>
+  <Style Selector="Window.liquid-glass Border.tag-popup">
+    <Setter Property="Background" Value="{DynamicResource GlassPopupBrush}" />
+  </Style>
+</Styles>

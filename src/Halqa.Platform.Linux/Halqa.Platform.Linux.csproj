@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Halqa.Platform.Linux</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halqa.Core\Halqa.Core.csproj" />
+    <PackageReference Include="Tomlyn" />
+    <InternalsVisibleTo Include="Halqa.Platform.Tests" />
+  </ItemGroup>
+</Project>

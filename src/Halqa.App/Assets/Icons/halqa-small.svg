@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- The same mark for 32 px and smaller: thicker, without the lights, which would only blur there. -->
+  <defs>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="430" y2="460"><stop offset="0" stop-color="#A7A0FF"/><stop offset="0.5" stop-color="#6C5DFF"/><stop offset="1" stop-color="#4332DC"/></linearGradient>
+  </defs>
+  <path d="M430.0 262.0 A172 172 0 1 1 262.0 90.1" fill="none" stroke="url(#ring)" stroke-width="112" stroke-linecap="round"/>
+  <circle cx="410" cy="104" r="72" fill="#2BD9A6"/>
+</svg>

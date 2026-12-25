@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Halqa.Core/Halqa.Core.csproj" />
+    <Project Path="src/Halqa.Engines/Halqa.Engines.csproj" />
+    <Project Path="src/Halqa.Platform.Windows/Halqa.Platform.Windows.csproj" />
+    <Project Path="src/Halqa.Platform.Linux/Halqa.Platform.Linux.csproj" />
+    <Project Path="src/Halqa.Platform.MacOS/Halqa.Platform.MacOS.csproj" />
+    <Project Path="src/Halqa.App/Halqa.App.csproj" />
+    <Project Path="src/Halqa.Cli/Halqa.Cli.csproj" />
+    <Project Path="src/Halqa.Setup/Halqa.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Halqa.Core.Tests/Halqa.Core.Tests.csproj" />
+    <Project Path="tests/Halqa.Engines.Tests/Halqa.Engines.Tests.csproj" />
+    <Project Path="tests/Halqa.App.Tests/Halqa.App.Tests.csproj" />
+    <Project Path="tests/Halqa.Cli.Tests/Halqa.Cli.Tests.csproj" />
+    <Project Path="tests/Halqa.Platform.Tests/Halqa.Platform.Tests.csproj" />
+    <Project Path="tests/Halqa.Setup.Tests/Halqa.Setup.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+  </Folder>
+</Solution>

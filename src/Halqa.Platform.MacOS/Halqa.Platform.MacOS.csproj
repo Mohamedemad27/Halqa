@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Halqa.Platform.MacOS</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Halqa.Core\Halqa.Core.csproj" />
+    <InternalsVisibleTo Include="Halqa.Platform.Tests" />
+  </ItemGroup>
+</Project>

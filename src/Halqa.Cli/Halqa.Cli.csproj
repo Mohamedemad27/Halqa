@@ -1,0 +1,33 @@
+<!--
+  Halqa.Cli: the "halqa" command line. Converts files and watches folders without the tray app, with the same
+  engines, presets and settings. Published next to Halqa.exe as halqa-cli.exe (one runtime for both); the installer
+  puts a "halqa" shim on PATH (cli\halqa.cmd).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>halqa-cli</AssemblyName>
+    <RootNamespace>Halqa.Cli</RootNamespace>
+    <ApplicationIcon>..\Halqa.App\Assets\Icons\halqa.ico</ApplicationIcon>
+    <!-- The Recycle Bin is IFileOperation, a COM interface (Halqa.Platform.Windows). -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Halqa.Core\Halqa.Core.csproj" />
+    <ProjectReference Include="..\Halqa.Engines\Halqa.Engines.csproj" />
+    <!-- "Replace the original" moves originals to the Recycle Bin / Trash (MoveToTrash), as the app does. -->
+    <ProjectReference Include="..\Halqa.Platform.Windows\Halqa.Platform.Windows.csproj" />
+    <ProjectReference Include="..\Halqa.Platform.Linux\Halqa.Platform.Linux.csproj" />
+    <ProjectReference Include="..\Halqa.Platform.MacOS\Halqa.Platform.MacOS.csproj" />
+  </ItemGroup>
+
+  <!-- Error messages and built-in preset names, in English (the app's translation file). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\Halqa.App\Assets\i18n\en.json" LogicalName="Halqa.Cli.en.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Halqa.Cli.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Halqa ("ring"): a ring of glass letting go of a drop. -->
+  <defs>
+    <linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="90" y1="80" x2="410" y2="440"><stop offset="0" stop-color="#B9B3FF"/><stop offset="0.45" stop-color="#7466FF"/><stop offset="1" stop-color="#3A2BD0"/></linearGradient>
+    <linearGradient id="deep" gradientUnits="userSpaceOnUse" x1="140" y1="120" x2="380" y2="400"><stop offset="0" stop-color="#4A3BE0" stop-opacity="0.55"/><stop offset="1" stop-color="#1D1280" stop-opacity="0.35"/></linearGradient>
+    <linearGradient id="drop" gradientUnits="userSpaceOnUse" x1="350" y1="112" x2="410" y2="186"><stop offset="0" stop-color="#8DFFDC"/><stop offset="0.5" stop-color="#2FDCA8"/><stop offset="1" stop-color="#0B9A70"/></linearGradient>
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="300" y2="180"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.15"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="11"/></filter>
+  </defs>
+  <path d="M405.18 240.32 A150 150 0 1 1 287.19 109.28" fill="none" stroke="url(#ring)" stroke-width="92" stroke-linecap="round"/>
+  <path d="M405.18 240.32 A150 150 0 1 1 287.19 109.28" fill="none" stroke="url(#deep)" stroke-width="34" stroke-linecap="round" filter="url(#soft)"/>
+  <path d="M75.05 214.24 A185.66 185.66 0 0 1 249.52 70.45" fill="none" stroke="url(#shine)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M361.60 323.80 A125.4 125.4 0 0 1 277.78 379.50" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="380" cy="146" r="42" fill="url(#drop)"/>
+  <path d="M352.4 147 A28 28 0 0 1 376 118.4" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="8" stroke-linecap="round"/>
+</svg>

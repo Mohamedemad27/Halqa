@@ -1,0 +1,51 @@
+# Builds Halqa and runs its tests on Windows for every push and pull request.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: App, project: App, filter: "FullyQualifiedName!~DonutCenterReadabilityTests", fonts: true }
+          # Alone: after the other app tests, with what those left open, it takes most of an hour instead of a minute.
+          - { name: App (donut centre), project: App, filter: "FullyQualifiedName~DonutCenterReadabilityTests", fonts: true }
+          - { name: Core, project: Core }
+          - { name: Command line, project: Cli, engines: "7zip,rhwp" }
+          - { name: Platform, project: Platform }
+          - { name: Setup, project: Setup }
+          - { name: Engines, project: Engines, engines: "7zip,rhwp,pandoc,exiftool,weasyprint,mayo" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Fonts of the interface
+        if: ${{ matrix.fonts }}
+        shell: pwsh
+        run: ./build/fetch-fonts.ps1
+      - name: Conversion engines
+        if: ${{ matrix.engines }}
+        shell: pwsh
+        run: ./build/fetch-engines.ps1 -Only ${{ matrix.engines }}
+      - name: Test
+        shell: pwsh
+        run: |
+          $filter = '${{ matrix.filter }}'
+          $more = if ($filter) { @('--filter', $filter) } else { @() }
+          dotnet test tests/Halqa.${{ matrix.project }}.Tests -c Release --blame-hang-timeout 10m @more
