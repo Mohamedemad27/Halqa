@@ -144,6 +144,8 @@ internal static class GlassTheme
     /// </summary>
     public static void Prepare(Window window, bool glass)
     {
+        var bare = window.WindowDecorations != WindowDecorations.Full || window.TransparencyLevelHint.Contains(WindowTransparencyLevel.Transparent);
+        window.Classes.Set("glass-frame", glass && !bare && window is not MainWindow);
         var solid = glass && (IsOverPictures(window) || window.TransparencyLevelHint.Contains(WindowTransparencyLevel.Transparent));
         if (solid == window.Classes.Contains(OverPictures))
             return;

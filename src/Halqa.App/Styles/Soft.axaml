@@ -96,6 +96,10 @@
     <!-- Right to left for Arabic (SoftPalette.ApplyFlowDirection). -->
     <Setter Property="FlowDirection" Value="{DynamicResource AppFlowDirection}" />
   </Style>
+  <!-- A window that is one card: on the surface instead of the page. -->
+  <Style Selector="Window.surface-window">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+  </Style>
   <!-- Pictures, logos and icons look the same in Arabic; only chevrons that point along the line (class "reading")
        turn with it. -->
   <Style Selector="Image, PathIcon">

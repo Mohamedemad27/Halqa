@@ -18,6 +18,12 @@
         <Setter Property="IsVisible" Value="False" />
       </Style>
     </ControlTheme>
+    <!-- Every other window with a title bar keeps its title, on the glass. -->
+    <ControlTheme x:Key="GlassDialogDecorations" TargetType="WindowDrawnDecorations" BasedOn="{StaticResource {x:Type WindowDrawnDecorations}}">
+      <Style Selector="^ /template/ Button#PART_FullScreenButton">
+        <Setter Property="IsVisible" Value="False" />
+      </Style>
+    </ControlTheme>
   </Styles.Resources>
 
   <!-- ───────── Donut ───────── -->
@@ -40,6 +46,18 @@
     <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
     <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="36" />
     <Setter Property="WindowDecorationsTheme" Value="{StaticResource GlassWindowDecorations}" />
+  </Style>
+  <!-- The other windows (GlassTheme.Prepare finds those with a title bar): the glass goes under the title, the content
+       starts below it. -->
+  <Style Selector="Window.liquid-glass.glass-frame">
+    <Setter Property="ExtendClientAreaToDecorationsHint" Value="True" />
+    <Setter Property="ExtendClientAreaTitleBarHeightHint" Value="32" />
+    <Setter Property="WindowDecorationsTheme" Value="{StaticResource GlassDialogDecorations}" />
+    <Setter Property="Padding" Value="{Binding $self.WindowDecorationMargin}" />
+  </Style>
+  <!-- Glass is see-through: a window on the card's surface would have nothing under its text. -->
+  <Style Selector="Window.liquid-glass.surface-window">
+    <Setter Property="Background" Value="{DynamicResource PageBrush}" />
   </Style>
   <Style Selector="Window.liquid-glass ContentControl.page">
     <Setter Property="Margin" Value="26,40,26,32" />

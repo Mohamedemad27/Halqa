@@ -7,7 +7,7 @@
         Title="{DynamicResource setup.title}"
         Width="560" SizeToContent="Height" CanResize="False"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource SurfaceBrush}">
+        Classes="surface-window">
   <!-- The engine list scrolls between the fixed header and buttons: the window is no taller than the screen (#370). -->
   <Grid RowDefinitions="Auto,*,Auto" Margin="0,24">
     <StackPanel Spacing="6" Margin="26,0,26,12">
